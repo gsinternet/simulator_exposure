@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Interactive Exposure Simulator&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Chosen Palette: Calm Harmony (Warm Neutrals) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Application Structure Plan: The SPA is designed as an interactive simulator. A two-column layout separates controls (sliders for Aperture, Shutter, ISO) from a dynamic visual feedback panel (a canvas-based visualizer). This simplified active learning approach is more effective than a passive presentation, allowing users to discover the relationships between settings by getting immediate feedback on their actions. Detailed explanations are tucked into a footer tab system to keep the main UI clean. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Visualization &amp; Content Choices: Report Info: Aperture/Shutter/ISO settings -&gt; Goal: Inform &amp; Show Relationships -&gt; Viz: Interactive Sliders -&gt; Interaction: Drag to change value, triggers global UI update -&gt; Justification: Intuitive control for learning cause-and-effect. Report Info: Secondary Effects (DoF, motion blur, noise) -&gt; Goal: Inform -&gt; Viz: Canvas-based visualizer with a composed scene (subject, background trees) -&gt; Interaction: Visual effects (blur, motion trails, grain) dynamically update based on slider values, providing a more direct and relatable example of camera settings. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #FDFBF8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4A4A4A;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.control-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #7B6D64;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.slider::-webkit-slider-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>appearance: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #A88B79;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.slider::-moz-range-thumb {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #A88B79;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-button.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #A88B79;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #FFFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="antialiased"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-7xl"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-8 md:mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-5xl font-bold text-[#A88B79] mb-2"&gt;📹 The Triangle of Exposure&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg md:text-xl text-gray-600"&gt;An Interactive Guide to Video Camera Settings&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main class="bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 gap-8 md:gap-12"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="controls-panel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="text-2xl font-bold mb-6 text-center"&gt;Exposure Controls&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label for="aperture" class="font-bold text-lg"&gt;🎯 Aperture&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span id="aperture-value" class="font-mono text-lg bg-[#FDFBF8] px-3 py-1 rounded-md text-[#A88B79]"&gt;f/2.8&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input id="aperture" type="range" min="0" max="8" value="3" class="slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="aperture-effect" class="text-center mt-3 text-md font-medium text-gray-700"&gt;Shallow Depth of Field&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label for="shutter" class="font-bold text-lg"&gt;🚀 Shutter Speed&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span id="shutter-value" class="font-mono text-lg bg-[#FDFBF8] px-3 py-1 rounded-md text-[#A88B79]"&gt;1/50&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input id="shutter" type="range" min="0" max="10" value="5" class="slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="shutter-effect" class="text-center mt-3 text-md font-medium text-gray-700"&gt;Natural Motion Blur&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label for="iso" class="font-bold text-lg"&gt;⚡ ISO&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span id="iso-value" class="font-mono text-lg bg-[#FDFBF8] px-3 py-1 rounded-md text-[#A88B79]"&gt;400&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input id="iso" type="range" min="0" max="8" value="2" class="slider w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p id="iso-effect" class="text-center mt-3 text-md font-medium text-gray-700"&gt;Clean Image&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="mt-8 md:mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-center space-x-2 md:space-x-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab-button active text-sm md:text-base font-semibold px-4 py-2 rounded-lg transition-colors" data-tab="tab-what-is"&gt;What is Exposure?&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab-button text-sm md:text-base font-semibold px-4 py-2 rounded-lg transition-colors" data-tab="tab-aperture"&gt;Aperture&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab-button text-sm md:text-base font-semibold px-4 py-2 rounded-lg transition-colors" data-tab="tab-shutter"&gt;Shutter Speed&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="tab-button text-sm md:text-base font-semibold px-4 py-2 rounded-lg transition-colors" data-tab="tab-iso"&gt;ISO&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 min-h-[200px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tab-what-is" class="tab-content space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-[#A88B79]"&gt;📸 What is the Triangle of Exposure?&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;The &lt;strong&gt;Triangle of Exposure&lt;/strong&gt; refers to the three most important settings on your video camera that work together to determine how bright or dark your footage is.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;It's a "triangle" because changing any one of the three sides affects the other two. To get the perfect exposure, you have to balance all three elements: &lt;strong&gt;Aperture&lt;/strong&gt;, &lt;strong&gt;Shutter Speed&lt;/strong&gt;, and &lt;strong&gt;ISO&lt;/strong&gt;.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tab-aperture" class="tab-content hidden space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-[#A88B79]"&gt;🎯 Aperture&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;What it is:&lt;/strong&gt; The adjustable opening in your lens that lets light in. Think of it like the pupil of your eye—it gets bigger in the dark and smaller in bright light.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How it's measured:&lt;/strong&gt; In &lt;strong&gt;f-stops&lt;/strong&gt;. A &lt;strong&gt;small f-stop number&lt;/strong&gt; (like f/1.8) means a &lt;strong&gt;wide-open aperture&lt;/strong&gt; (more light). A &lt;strong&gt;large f-stop number&lt;/strong&gt; (like f/22) means a &lt;strong&gt;small aperture&lt;/strong&gt; (less light).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;It also controls:&lt;/strong&gt; &lt;strong&gt;Depth of Field&lt;/strong&gt;. A wide-open aperture (small f-stop) creates a shallow depth of field, blurring the background. This is great for portraits or interviews. A small aperture (large f-stop) keeps everything in focus.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tab-shutter" class="tab-content hidden space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h3 class="text-xl font-bold text-[#A88B79]"&gt;🚀 Shutter Speed&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;What it is:&lt;/strong&gt; The amount of time your camera's sensor is exposed to light. It's how long the "shutter" is open.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How it's measured:&lt;/strong&gt; In fractions of a second (1/60, 1/120, etc.).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How it affects your video:&lt;/strong&gt; A &lt;strong&gt;faster shutter speed&lt;/strong&gt; (e.g., 1/2000) lets in less light and freezes motion. A &lt;strong&gt;slower shutter speed&lt;/strong&gt; (e.g., 1/30) lets in more light and creates motion blur. For a natural look, your shutter speed should typically be double your frame rate (e.g., for 24fps video, use 1/48 or 1/50).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="tab-iso" class="tab-content hidden space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-[#A88B79]"&gt;⚡ ISO&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;What it is:&lt;/strong&gt; The camera's digital sensitivity to light.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How it's measured:&lt;/strong&gt; As a number (100, 200, 400, 800, etc.).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;How it affects your video:&lt;/strong&gt; A &lt;strong&gt;higher ISO&lt;/strong&gt; (e.g., 1600) makes the sensor more sensitive, letting you shoot in darker environments. A &lt;strong&gt;lower ISO&lt;/strong&gt; (e.g., 100) makes the sensor less sensitive, which is ideal for bright environments.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;&lt;strong&gt;The catch:&lt;/strong&gt; As you increase the ISO, you also increase &lt;strong&gt;digital noise&lt;/strong&gt; (or "grain") in your footage. It's best to use the lowest ISO you can to get a clean image.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apertureSlider = document.getElementById('aperture');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shutterSlider = document.getElementById('shutter');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isoSlider = document.getElementById('iso');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apertureValue = document.getElementById('aperture-value');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shutterValue = document.getElementById('shutter-value');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isoValue = document.getElementById('iso-value');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apertureEffect = document.getElementById('aperture-effect');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shutterEffect = document.getElementById('shutter-effect');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isoEffect = document.getElementById('iso-effect');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apertureStops = ['f/1.4', 'f/2.0', 'f/2.8', 'f/4.0', 'f/5.6', 'f/8.0', 'f/11', 'f/16', 'f/22'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shutterStops = ['1/4000', '1/2000', '1/1000', '1/500', '1/250', '1/125', '1/60', '1/30', '1/15', '1/8', '1/4'];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isoStops = ['100', '200', '400', '800', '1600', '3200', '6400', '12800', '25600'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const apertureEffects = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Extremely Blurry Background', 'Very Blurry Background', 'Blurry Background',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Slightly Blurry Background', 'Balanced Depth', 'Mostly in Focus',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Large Depth of Field', 'Very Large Depth of Field', 'Everything in Focus'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const shutterEffects = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Motion Completely Frozen', 'Motion Frozen', 'Crisp Motion',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Slight Motion Blur', 'Subtle Motion Blur', 'Natural Motion Blur',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Noticeable Motion Blur', 'Stylized Motion Blur', 'Very Blurry Motion',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Extreme Motion Blur', 'Light Streaks'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isoEffects = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Pristine Image', 'Very Clean Image', 'Clean Image', 'Slight Noise Visible',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'Noticeable Noise', 'Grainy Image', 'Very Grainy Image',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>'High Noise Level', 'Extreme Noise'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function updateValues() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const apertureIndex = parseInt(apertureSlider.value);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const shutterIndex = parseInt(shutterSlider.value);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const isoIndex = parseInt(isoSlider.value);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Update UI text</p>
+<p class="p1"><span class="Apple-converted-space">                </span>apertureValue.textContent = apertureStops[apertureIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shutterValue.textContent = shutterStops[shutterIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isoValue.textContent = isoStops[isoIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>apertureEffect.textContent = apertureEffects[apertureIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>shutterEffect.textContent = shutterEffects[shutterIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>isoEffect.textContent = isoEffects[isoIndex];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Event listeners to update values when sliders are moved</p>
+<p class="p1"><span class="Apple-converted-space">            </span>apertureSlider.addEventListener('input', updateValues);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>shutterSlider.addEventListener('input', updateValues);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isoSlider.addEventListener('input', updateValues);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Initial call to set the correct values on load</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateValues();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Tabs functionality</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tabButtons = document.querySelectorAll('.tab-button');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tabContents = document.querySelectorAll('.tab-content');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>tabButtons.forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>button.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tabButtons.forEach(btn =&gt; btn.classList.remove('active'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>tabContents.forEach(content =&gt; content.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById(button.dataset.tab).classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
